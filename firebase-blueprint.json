@@ -1,0 +1,552 @@
+{
+  "entities": {
+    "PrivateAccount": {
+      "title": "PrivateAccount",
+      "description": "Private Google account metadata stored strictly per-user and never exposed publicly.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "googleDisplayName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "email", "googleDisplayName", "createdAt", "updatedAt"]
+    },
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Public creator profile decoupled from Google account PII.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "usernameLower": { "type": "string" },
+        "avatarBase64": { "type": "string" },
+        "bio": { "type": "string" },
+        "verified": { "type": "boolean" },
+        "verificationRequested": { "type": "boolean" },
+        "verificationNote": { "type": "string" },
+        "followersCount": { "type": "integer" },
+        "followingCount": { "type": "integer" },
+        "postsCount": { "type": "integer" },
+        "packsCount": { "type": "integer" },
+        "suspended": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "username", "usernameLower", "verified", "verificationRequested", "followersCount", "followingCount", "postsCount", "packsCount", "suspended", "createdAt", "updatedAt"]
+    },
+    "UsernameClaim": {
+      "title": "UsernameClaim",
+      "description": "Uniqueness lock mapping lowercase usernames to creator UIDs.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "username", "createdAt"]
+    },
+    "FollowEdge": {
+      "title": "FollowEdge",
+      "description": "Directed follow relationship.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "targetUserId": { "type": "string" },
+        "targetUsername": { "type": "string" },
+        "targetAvatarBase64": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "targetUserId", "targetUsername", "createdAt"]
+    },
+    "FollowerEdge": {
+      "title": "FollowerEdge",
+      "description": "Public follower entry on creator profile.",
+      "type": "object",
+      "properties": {
+        "followerUid": { "type": "string" },
+        "followerUsername": { "type": "string" },
+        "followerAvatarBase64": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["followerUid", "followerUsername", "createdAt"]
+    },
+    "SavedPost": {
+      "title": "SavedPost",
+      "description": "Personal favorite or collection item saved by a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "postId": { "type": "string" },
+        "collectionName": { "type": "string" },
+        "title": { "type": "string" },
+        "coverBase64": { "type": "string" },
+        "authorUsername": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "postId", "collectionName", "title", "authorUsername", "createdAt"]
+    },
+    "BlockedUser": {
+      "title": "BlockedUser",
+      "description": "User block record enforced in Messenger.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "blockedUserId": { "type": "string" },
+        "blockedUsername": { "type": "string" },
+        "reason": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "blockedUserId", "blockedUsername", "createdAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "In-app notification routing directly to target content.",
+      "type": "object",
+      "properties": {
+        "recipientUid": { "type": "string" },
+        "senderUid": { "type": "string" },
+        "senderUsername": { "type": "string" },
+        "senderAvatarBase64": { "type": "string" },
+        "notifType": { "type": "string" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "targetType": { "type": "string" },
+        "targetId": { "type": "string" },
+        "secondaryId": { "type": "string" },
+        "readFlag": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recipientUid", "senderUid", "senderUsername", "notifType", "title", "body", "targetType", "targetId", "readFlag", "createdAt"]
+    },
+    "CommunityPost": {
+      "title": "CommunityPost",
+      "description": "Published or unpublished community pack post with engagement stats.",
+      "type": "object",
+      "properties": {
+        "authorUid": { "type": "string" },
+        "authorUsername": { "type": "string" },
+        "authorAvatarBase64": { "type": "string" },
+        "authorVerified": { "type": "boolean" },
+        "localPackId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "hashtags": { "type": "array" },
+        "coverBase64": { "type": "string" },
+        "stickerCount": { "type": "integer" },
+        "stickerTypeSummary": { "type": "string" },
+        "published": { "type": "boolean" },
+        "viewsCount": { "type": "integer" },
+        "downloadsCount": { "type": "integer" },
+        "likesCount": { "type": "integer" },
+        "commentsCount": { "type": "integer" },
+        "sharesCount": { "type": "integer" },
+        "removedByAdmin": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorUid", "authorUsername", "authorVerified", "localPackId", "title", "category", "hashtags", "stickerCount", "published", "viewsCount", "downloadsCount", "likesCount", "commentsCount", "sharesCount", "removedByAdmin", "createdAt", "updatedAt"]
+    },
+    "PostStickerItem": {
+      "title": "PostStickerItem",
+      "description": "Sticker WebP payload attached to a community or channel post for direct import.",
+      "type": "object",
+      "properties": {
+        "authorUid": { "type": "string" },
+        "fileName": { "type": "string" },
+        "stickerType": { "type": "string" },
+        "stickerBase64": { "type": "string" },
+        "audioBase64": { "type": "string" },
+        "orderIndex": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorUid", "fileName", "stickerType", "stickerBase64", "orderIndex", "createdAt"]
+    },
+    "PostLike": {
+      "title": "PostLike",
+      "description": "Like entry on a community post.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "username", "createdAt"]
+    },
+    "PostComment": {
+      "title": "PostComment",
+      "description": "Comment or threaded reply on a community post.",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string" },
+        "authorUid": { "type": "string" },
+        "authorUsername": { "type": "string" },
+        "authorAvatarBase64": { "type": "string" },
+        "authorVerified": { "type": "boolean" },
+        "parentCommentId": { "type": "string" },
+        "replyToUsername": { "type": "string" },
+        "text": { "type": "string" },
+        "removedByAdmin": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["postId", "authorUid", "authorUsername", "authorVerified", "text", "removedByAdmin", "createdAt", "updatedAt"]
+    },
+    "MohChannel": {
+      "title": "MohChannel",
+      "description": "Creator broadcast channel with an integrated 5-10 member administrative team.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "photoBase64": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "ownerUsername": { "type": "string" },
+        "teamMemberUids": { "type": "array" },
+        "inviteCode": { "type": "string" },
+        "subscribersCount": { "type": "integer" },
+        "postsCount": { "type": "integer" },
+        "suspended": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "description", "ownerUid", "ownerUsername", "teamMemberUids", "inviteCode", "subscribersCount", "postsCount", "suspended", "createdAt", "updatedAt"]
+    },
+    "ChannelInvite": {
+      "title": "ChannelInvite",
+      "description": "Joinable team invite code mapping to a channel.",
+      "type": "object",
+      "properties": {
+        "inviteCode": { "type": "string" },
+        "channelId": { "type": "string" },
+        "channelName": { "type": "string" },
+        "channelPhotoBase64": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["inviteCode", "channelId", "channelName", "ownerUid", "active", "createdAt"]
+    },
+    "ChannelSubscriber": {
+      "title": "ChannelSubscriber",
+      "description": "Subscriber entry on a channel.",
+      "type": "object",
+      "properties": {
+        "channelId": { "type": "string" },
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "avatarBase64": { "type": "string" },
+        "teamMemberUids": { "type": "array" },
+        "notificationsEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["channelId", "userId", "username", "teamMemberUids", "notificationsEnabled", "createdAt"]
+    },
+    "ChannelPost": {
+      "title": "ChannelPost",
+      "description": "Broadcast post on a channel with emoji reactions (no comments).",
+      "type": "object",
+      "properties": {
+        "channelId": { "type": "string" },
+        "channelName": { "type": "string" },
+        "authorUid": { "type": "string" },
+        "authorUsername": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "coverBase64": { "type": "string" },
+        "stickerCount": { "type": "integer" },
+        "collective": { "type": "boolean" },
+        "workspaceProjectId": { "type": "string" },
+        "reactionCounts": { "type": "object" },
+        "sharesCount": { "type": "integer" },
+        "importsCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["channelId", "channelName", "authorUid", "authorUsername", "title", "stickerCount", "collective", "reactionCounts", "sharesCount", "importsCount", "createdAt", "updatedAt"]
+    },
+    "ChannelReaction": {
+      "title": "ChannelReaction",
+      "description": "Single subscriber emoji reaction on a channel post.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "emoji": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "emoji", "updatedAt"]
+    },
+    "ChannelActivityLog": {
+      "title": "ChannelActivityLog",
+      "description": "Administrative audit log entry inside a channel.",
+      "type": "object",
+      "properties": {
+        "channelId": { "type": "string" },
+        "actorUid": { "type": "string" },
+        "actorUsername": { "type": "string" },
+        "teamMemberUids": { "type": "array" },
+        "actionType": { "type": "string" },
+        "summary": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["channelId", "actorUid", "actorUsername", "teamMemberUids", "actionType", "summary", "createdAt"]
+    },
+    "WorkspaceProject": {
+      "title": "WorkspaceProject",
+      "description": "Collaborative or individual pack draft inside a channel's private MOH WORKSPACE.",
+      "type": "object",
+      "properties": {
+        "channelId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "collective": { "type": "boolean" },
+        "leadUid": { "type": "string" },
+        "leadUsername": { "type": "string" },
+        "teamMemberUids": { "type": "array" },
+        "status": { "type": "string" },
+        "coverBase64": { "type": "string" },
+        "stickersCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["channelId", "title", "collective", "leadUid", "leadUsername", "teamMemberUids", "status", "stickersCount", "createdAt", "updatedAt"]
+    },
+    "WorkspaceItem": {
+      "title": "WorkspaceItem",
+      "description": "Sticker, file, or revision note contributed inside MOH WORKSPACE.",
+      "type": "object",
+      "properties": {
+        "projectId": { "type": "string" },
+        "contributorUid": { "type": "string" },
+        "contributorUsername": { "type": "string" },
+        "teamMemberUids": { "type": "array" },
+        "itemType": { "type": "string" },
+        "fileName": { "type": "string" },
+        "note": { "type": "string" },
+        "payloadBase64": { "type": "string" },
+        "orderIndex": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["projectId", "contributorUid", "contributorUsername", "teamMemberUids", "itemType", "fileName", "orderIndex", "createdAt"]
+    },
+    "TeamMessage": {
+      "title": "TeamMessage",
+      "description": "Message in a channel's private administrative team chat.",
+      "type": "object",
+      "properties": {
+        "channelId": { "type": "string" },
+        "senderUid": { "type": "string" },
+        "senderUsername": { "type": "string" },
+        "senderAvatarBase64": { "type": "string" },
+        "teamMemberUids": { "type": "array" },
+        "messageType": { "type": "string" },
+        "text": { "type": "string" },
+        "attachmentBase64": { "type": "string" },
+        "attachmentName": { "type": "string" },
+        "attachmentMime": { "type": "string" },
+        "durationMs": { "type": "integer" },
+        "sharedRefId": { "type": "string" },
+        "sharedTitle": { "type": "string" },
+        "replyToId": { "type": "string" },
+        "replyToSnippet": { "type": "string" },
+        "replyToSender": { "type": "string" },
+        "reactions": { "type": "object" },
+        "deletedForAll": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["channelId", "senderUid", "senderUsername", "teamMemberUids", "messageType", "reactions", "deletedForAll", "createdAt"]
+    },
+    "DmChat": {
+      "title": "DmChat",
+      "description": "1-on-1 private conversation metadata in MOH MESSENGER.",
+      "type": "object",
+      "properties": {
+        "participantUids": { "type": "array" },
+        "participantNames": { "type": "object" },
+        "participantAvatars": { "type": "object" },
+        "lastMessagePreview": { "type": "string" },
+        "lastMessageType": { "type": "string" },
+        "lastSenderUid": { "type": "string" },
+        "deletedByUids": { "type": "array" },
+        "clearedAtMillis": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["participantUids", "participantNames", "participantAvatars", "lastMessagePreview", "lastMessageType", "lastSenderUid", "deletedByUids", "clearedAtMillis", "createdAt", "updatedAt"]
+    },
+    "DmMessage": {
+      "title": "DmMessage",
+      "description": "Private 1-on-1 message supporting text, voice, media, stickers, packs, files, location, and MOH shares.",
+      "type": "object",
+      "properties": {
+        "chatId": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "senderUid": { "type": "string" },
+        "senderUsername": { "type": "string" },
+        "messageType": { "type": "string" },
+        "text": { "type": "string" },
+        "attachmentBase64": { "type": "string" },
+        "attachmentName": { "type": "string" },
+        "attachmentMime": { "type": "string" },
+        "attachmentChunkCount": { "type": "integer" },
+        "durationMs": { "type": "integer" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "locationLabel": { "type": "string" },
+        "sharedRefId": { "type": "string" },
+        "sharedTitle": { "type": "string" },
+        "replyToId": { "type": "string" },
+        "replyToSnippet": { "type": "string" },
+        "replyToSender": { "type": "string" },
+        "reactions": { "type": "object" },
+        "hiddenForUids": { "type": "array" },
+        "deletedForAll": { "type": "boolean" },
+        "forwarded": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["chatId", "participantUids", "senderUid", "senderUsername", "messageType", "reactions", "hiddenForUids", "deletedForAll", "forwarded", "createdAt"]
+    },
+    "AttachmentChunk": {
+      "title": "AttachmentChunk",
+      "description": "Base64 media chunk for attachments exceeding single-doc capacity.",
+      "type": "object",
+      "properties": {
+        "participantUids": { "type": "array" },
+        "senderUid": { "type": "string" },
+        "index": { "type": "integer" },
+        "dataBase64": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["participantUids", "senderUid", "index", "dataBase64", "createdAt"]
+    },
+    "ModerationReport": {
+      "title": "ModerationReport",
+      "description": "User-submitted report reviewed exclusively by founder admin MOH HOUTAROU.",
+      "type": "object",
+      "properties": {
+        "reporterUid": { "type": "string" },
+        "reporterUsername": { "type": "string" },
+        "targetType": { "type": "string" },
+        "targetId": { "type": "string" },
+        "targetOwnerUid": { "type": "string" },
+        "secondaryId": { "type": "string" },
+        "targetSnippet": { "type": "string" },
+        "reason": { "type": "string" },
+        "details": { "type": "string" },
+        "status": { "type": "string" },
+        "adminActionNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterUid", "reporterUsername", "targetType", "targetId", "targetOwnerUid", "reason", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/PrivateAccount" },
+      "description": "Private Google account info isolated from public discovery."
+    },
+    "/users/{userId}/following/{targetUserId}": {
+      "schema": { "$ref": "#/entities/FollowEdge" },
+      "description": "Creators followed by the user."
+    },
+    "/users/{userId}/saved_posts/{postId}": {
+      "schema": { "$ref": "#/entities/SavedPost" },
+      "description": "User favorites and personal collections."
+    },
+    "/users/{userId}/blocked/{blockedUserId}": {
+      "schema": { "$ref": "#/entities/BlockedUser" },
+      "description": "Blocked users for Messenger."
+    },
+    "/users/{userId}/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "Unified notifications inbox."
+    },
+    "/usernames/{usernameLower}": {
+      "schema": { "$ref": "#/entities/UsernameClaim" },
+      "description": "Unique username registry."
+    },
+    "/public_profiles/{userId}": {
+      "schema": { "$ref": "#/entities/PublicProfile" },
+      "description": "Public creator profiles without PII."
+    },
+    "/public_profiles/{targetUserId}/followers/{followerUid}": {
+      "schema": { "$ref": "#/entities/FollowerEdge" },
+      "description": "Followers of a public creator."
+    },
+    "/community_posts/{postId}": {
+      "schema": { "$ref": "#/entities/CommunityPost" },
+      "description": "Community published/unpublished pack posts."
+    },
+    "/community_posts/{postId}/stickers/{stickerId}": {
+      "schema": { "$ref": "#/entities/PostStickerItem" },
+      "description": "Stickers belonging to a community pack post."
+    },
+    "/community_posts/{postId}/likes/{likerUid}": {
+      "schema": { "$ref": "#/entities/PostLike" },
+      "description": "Likes on a community post."
+    },
+    "/community_posts/{postId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/PostComment" },
+      "description": "Comments and replies on a community post."
+    },
+    "/channels/{channelId}": {
+      "schema": { "$ref": "#/entities/MohChannel" },
+      "description": "Creator channels with 5-10 member admin team."
+    },
+    "/channel_invites/{inviteCode}": {
+      "schema": { "$ref": "#/entities/ChannelInvite" },
+      "description": "Shareable invite links for channel admin teams."
+    },
+    "/channels/{channelId}/subscribers/{subUid}": {
+      "schema": { "$ref": "#/entities/ChannelSubscriber" },
+      "description": "Channel subscribers."
+    },
+    "/channels/{channelId}/posts/{postId}": {
+      "schema": { "$ref": "#/entities/ChannelPost" },
+      "description": "Channel posts with emoji reactions only."
+    },
+    "/channels/{channelId}/posts/{postId}/stickers/{stickerId}": {
+      "schema": { "$ref": "#/entities/PostStickerItem" },
+      "description": "Stickers belonging to a channel post."
+    },
+    "/channels/{channelId}/posts/{postId}/reactions/{userId}": {
+      "schema": { "$ref": "#/entities/ChannelReaction" },
+      "description": "Emoji reaction per subscriber."
+    },
+    "/channels/{channelId}/activity_logs/{logId}": {
+      "schema": { "$ref": "#/entities/ChannelActivityLog" },
+      "description": "Audit trail of channel team actions."
+    },
+    "/channels/{channelId}/workspace_projects/{projectId}": {
+      "schema": { "$ref": "#/entities/WorkspaceProject" },
+      "description": "Private MOH WORKSPACE pack collaboration inside a channel."
+    },
+    "/channels/{channelId}/workspace_projects/{projectId}/items/{itemId}": {
+      "schema": { "$ref": "#/entities/WorkspaceItem" },
+      "description": "Collaborative stickers, files, and discussion items in workspace."
+    },
+    "/channels/{channelId}/team_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/TeamMessage" },
+      "description": "Private collective chat for channel admin team members."
+    },
+    "/dm_chats/{chatId}": {
+      "schema": { "$ref": "#/entities/DmChat" },
+      "description": "1-on-1 private Messenger conversations."
+    },
+    "/dm_chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/DmMessage" },
+      "description": "1-on-1 private messages."
+    },
+    "/dm_chats/{chatId}/messages/{messageId}/chunks/{chunkIndex}": {
+      "schema": { "$ref": "#/entities/AttachmentChunk" },
+      "description": "Chunked media payloads for Messenger messages."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ModerationReport" },
+      "description": "Safety reports managed exclusively by founder admin MOH HOUTAROU."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "MOH Sticker Maker",
+  "description": "Studio Android local de création, d'édition et de gestion de stickers statiques, animés et sonores avec export WhatsApp et sauvegarde ZIP.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
